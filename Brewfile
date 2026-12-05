@@ -28,6 +28,7 @@ brew "tfenv"
 # Containers (open-source, free for personal & commercial use)
 brew "colima"
 brew "docker"
+brew "docker-buildx"
 brew "docker-compose"
 # Requires license for commercial/business use — personal use only:
 # cask "docker-desktop"
