@@ -11,3 +11,11 @@ if [[ -d "$SDKMAN_DIR/candidates/java/current/bin" ]]; then
   export JAVA_HOME="$SDKMAN_DIR/candidates/java/current"
   export PATH="$JAVA_HOME/bin:$PATH"
 fi
+
+# Keep NVM's default Node available on PATH without sourcing nvm.sh
+if [[ -f "$NVM_DIR/alias/default" ]]; then
+  _nvm_default="$(<"$NVM_DIR/alias/default")"
+  _nvm_bin=("$NVM_DIR/versions/node/v${_nvm_default#v}"*/bin(N))
+  [[ -d "${_nvm_bin[-1]}" ]] && export PATH="${_nvm_bin[-1]}:$PATH"
+  unset _nvm_default _nvm_bin
+fi
